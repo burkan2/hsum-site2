@@ -4,11 +4,9 @@
 Every command, flag, and JSON payload in these pages was captured from the real
 0.1.0-alpha.4 binary. Re-verify with scripts/release-smoke.sh before a release.
 """
-import shutil
 from pathlib import Path
 
 VERSION = "0.1.0-alpha.4"
-ERROR_SOURCE_VERSION = "0.1.0-alpha.2"
 BASE = f"/docs/{VERSION}"
 ROOT = Path(__file__).parent / "docs" / VERSION
 
@@ -96,56 +94,8 @@ def write(slug: str, title: str, desc: str, body: str) -> None:
     print(f"wrote {target.relative_to(ROOT.parent.parent)}")
 
 
-def build_error_catalog() -> None:
-    """Carry the unchanged alpha.2 catalog into the shared alpha.4 docs shell."""
-    source = Path(__file__).parent / "docs" / ERROR_SOURCE_VERSION / "errors"
-    target = ROOT / "errors"
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.copytree(source, target)
-
-    for target_page in target.rglob("*.html"):
-        rendered = target_page.read_text(encoding="utf-8")
-        rendered = rendered.replace(ERROR_SOURCE_VERSION, VERSION)
-        rendered = rendered.replace("alpha.2", "alpha.4")
-        rendered = rendered.replace("All 64 public hSUM error subcodes",
-                                    "All 65 public hSUM error subcodes")
-
-        title_start = rendered.index("<title>") + len("<title>")
-        title_end = rendered.index("</title>", title_start)
-        source_title = rendered[title_start:title_end]
-        desc_marker = '<meta name="description" content="'
-        desc_start = rendered.index(desc_marker) + len(desc_marker)
-        desc_end = rendered.index('">', desc_start)
-        description = rendered[desc_start:desc_end]
-        main_start = rendered.index('<main class="wrap">') + len('<main class="wrap">')
-        main_end = rendered.index("</main>", main_start)
-        source_body = rendered[main_start:main_end]
-        body_start = source_body.index("<h1")
-        body = source_body[body_start:].strip().replace(
-            '<h1 style="font-size:28px">', "<h1>"
-        )
-
-        script_start = rendered.find("<script>", main_end)
-        if script_start != -1:
-            script_end = rendered.index("</script>", script_start) + len("</script>")
-            body += "\n" + rendered[script_start:script_end]
-
-        if target_page == target / "index.html":
-            title = "Error codes"
-            slug = "errors/"
-            crumb = " / error codes"
-        else:
-            subcode = target_page.parent.name
-            title = source_title.split(" — ", 1)[0]
-            slug = f"errors/{subcode}/"
-            crumb = f' / <a href="{BASE}/errors/">error codes</a> / {subcode}'
-
-        target_page.write_text(
-            page(slug, title, description, body, crumb), encoding="utf-8"
-        )
-
-    print(f"wrote {(target / 'index.html').relative_to(ROOT.parent.parent)} + 65 subcodes")
+# The release publishes its own versioned error catalog. Keep those pages
+# intact when rebuilding the guides, including subcodes added after alpha.2.
 
 
 # ---------------------------------------------------------------- overview
@@ -159,7 +109,8 @@ download, no network.</p>
 <p><strong>Alpha</strong></p>
 <p>This documents <code>0.1.0-alpha.4</code>. Supported release archives are macOS
 arm64 and Linux x86_64 on local filesystems. The crate is not published to crates.io.
-See <a href="#boundaries">boundaries</a> for what is deliberately absent.</p>
+Check the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">dependency advisories</a>
+and <a href="#boundaries">supported features</a> before installing.</p>
 </div>
 
 <div class="note">
@@ -169,7 +120,7 @@ in-flight MCP pagination after upgrading because cursors are release-bound.</p>
 </div>
 
 <div class="cards">
-  <div class="card"><h3><a href="quickstart/">Quickstart</a></h3><p>Install, index a repo, and run your first search in about five minutes.</p></div>
+  <div class="card"><h3><a href="quickstart/">Quickstart</a></h3><p>Install, index a repository and open your first citation.</p></div>
   <div class="card"><h3><a href="concepts/">Concepts</a></h3><p>Generations, citations, trust bindings, and why evidence is immutable.</p></div>
   <div class="card"><h3><a href="agents/">Connect an agent</a></h3><p>Install Codex once for repository-aware tools, or configure another MCP client.</p></div>
   <div class="card"><h3><a href="cli/">CLI reference</a></h3><p>Every command and flag in the alpha.4 surface.</p></div>
@@ -186,8 +137,8 @@ addressed by an immutable citation that resolves to exact bytes at an exact revi
   <li><strong>Search</strong> combines exact identifier matching, conservative quoted-phrase matching, and lexical BM25.</li>
   <li><strong>Get</strong> resolves an <code>hsum://v1</code> citation back to the exact bytes that were indexed.</li>
 </ol>
-<p>Retrieval is deterministic. The same query against the same generation returns the
-same passages in the same order.</p>
+<p>See <a href="/#replay">what happens to a saved citation after a file changes</a>
+or <a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">run the same check locally</a>.</p>
 
 <h2 id="boundaries">Boundaries</h2>
 <p>Absent in alpha.4, deliberately — so you can rely on what is present:</p>
@@ -215,35 +166,47 @@ static HTML with no client-side rendering, so agents can fetch any URL directly.
 # --------------------------------------------------------------- quickstart
 write("quickstart/", "Quickstart", "Install hSUM, index a repository, and run your first cited search.", """
 <h1>Quickstart</h1>
-<p class="lede">From a clean checkout to a cited search result. Nothing leaves your machine.</p>
+<p class="lede">Run a local search and reopen the passage after an edit.</p>
 
 <h2>Requirements</h2>
 <ul>
   <li>macOS arm64 or Linux x86_64</li>
-  <li>A local repository to index</li>
+  <li>A disposable checkout of a public Git repository on local storage</li>
+  <li>For the Codex installer, a working Codex CLI and <code>shasum</code></li>
 </ul>
+<p>Review the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">open dependency advisories</a>
+and <a href="https://github.com/burkan2/hSUM#verifying-a-release">release verification steps</a>.
+For a CLI-only trial, extract the verified archive, put <code>hsum</code> on
+your PATH and skip to step 2.</p>
 
 <h2>1. Install and connect Codex</h2>
-<p>Run these commands from the Git repository you want hSUM to index. The
-version-pinned installer verifies the release archive, installs without
-<code>sudo</code>, registers one user-wide Codex MCP server, activates this exact
-repository, and completes an end-to-end citation probe.</p>
-<pre><code>version=0.1.0-alpha.4
-base_url="https://github.com/burkan2/hSUM/releases/download/v$version"
-curl -fsSLO "$base_url/install-hsum.sh"
-curl -fsSLO "$base_url/SHA256SUMS"
-grep ' install-hsum.sh$' SHA256SUMS | shasum -a 256 -c -
-bash install-hsum.sh --activate . --confirm</code></pre>
+<p>The installer writes a user-level binary, registers a user-wide Codex MCP
+server, adds agent guidance and indexes the current repository. hSUM stores
+copies of eligible files locally. A cloud client may send returned passages
+to its provider. Only activate repositories you are authorized to share.</p>
 <div class="note warn">
-<p><strong>Unsigned macOS prerelease</strong></p>
-<p>The linker-generated ad-hoc signature passes <code>codesign --verify</code>, but
-the alpha.4 binary has no Developer ID identity and is not notarized. On first launch,
-the installer requires the explicit <code>--allow-unnotarized-alpha</code> flag after
-you verify its checksum and read this warning.</p>
+<p><strong>macOS arm64</strong></p>
+<p>The release tag is GPG-signed. The Mac executable lacks Developer ID signing
+and notarization. If you accept this limitation, add
+<code>--allow-unnotarized-alpha</code> after <code>--confirm</code> below.
+Otherwise the installer can stop at the macOS warning.</p>
 </div>
-<p>On macOS, repeat the final command as:</p>
-<pre><code>bash install-hsum.sh --activate . --confirm --allow-unnotarized-alpha</code></pre>
-<p>Confirm the installed integration at any time:</p>
+<p>Run this from your chosen repository. The installer and manifest download
+to a temporary directory. A failed checksum stops installation.</p>
+<pre><code>(
+set -eu
+install_tmp="$(mktemp -d)"
+trap 'rm -rf "$install_tmp"' EXIT
+release="https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4"
+curl -fsSL "$release/install-hsum.sh" -o "$install_tmp/install-hsum.sh"
+curl -fsSL "$release/SHA256SUMS" -o "$install_tmp/SHA256SUMS"
+(
+  cd "$install_tmp"
+  grep ' install-hsum.sh$' SHA256SUMS | shasum -a 256 -c -
+)
+bash "$install_tmp/install-hsum.sh" --activate . --confirm
+)</code></pre>
+<p>Once the install directory is on your PATH, check the integration.</p>
 <pre><code>hsum --version
 hsum integration status codex --json</code></pre>
 
@@ -286,6 +249,9 @@ without writing anything.</p>
 </div>
 
 <h2>3. Search</h2>
+<p>Choose a phrase from your own checkout. This example uses a sample
+authentication module. Replace abbreviated citations with the complete URI
+printed by your search.</p>
 <pre><code>hsum search 'bearer token'</code></pre>
 <pre><code>1  repo://src/auth.rs:1-4  [metadata_unchanged]
    BM25 #1
@@ -309,7 +275,11 @@ which most shells will otherwise interpret.</p>
 <p>hSUM has no file watcher in alpha.4. Re-run <code>ingest</code> after changing files:</p>
 <pre><code>hsum ingest</code></pre>
 <p>Each run commits one atomic generation. Existing citations keep resolving to the
-revision they pinned.</p>
+revision they pinned while the index retains it. Run
+<code>hsum get '&lt;saved citation&gt;' --verify-source-hash</code> to check
+the live file against that revision.</p>
+<p>To remove the user-wide Codex registration, run
+<code>hsum integration uninstall codex --confirm</code>. Local indexes remain.</p>
 
 <h2>Upgrading an alpha.1 index</h2>
 <p>Indexes created by alpha.1 use an older indexing pipeline. If a command reports
@@ -925,6 +895,14 @@ them into <code>CITATION_MALFORMED</code>. Always quote:</p>
 </ul>
 """)
 
-build_error_catalog()
+# List the current guides. Older versions remain reachable through direct links.
+paths = ["/"] + [f"{BASE}/{slug}" for _, links in NAV for slug, _ in links]
+urls = "".join(f"  <url><loc>https://hsum.burkankale.com{path}</loc></url>\n" for path in paths)
+Path(__file__).with_name("sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + urls + "</urlset>\n",
+    encoding="utf-8",
+)
 
 print("done")

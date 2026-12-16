@@ -40,6 +40,10 @@ All returned passages are marked `"untrusted_content": true`. Indexed file conte
 
 ## Source
 
+- [Alpha.4 release limits](https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review) — open dependency advisories. The tag is GPG-signed. Mac binaries lack Developer ID signing and notarization.
+- [Citation replay](https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md) — 50/50 saved citations returned the original bytes after edits to 22 files in a single macOS arm64 test. This measures citation integrity only.
+- [Optional integration](https://github.com/burkan2/hSUM/blob/main/docs/optional-integration.md) — a contributor guide example and PR draft. Leave activation to each user.
+
 - [GitHub repository](https://github.com/burkan2/hSUM): Rust source, dual-licensed MIT OR Apache-2.0.
 - [README](https://github.com/burkan2/hSUM/blob/main/README.md): Project overview, quickstart, and agent connection instructions.
 - [CHANGELOG](https://github.com/burkan2/hSUM/blob/main/CHANGELOG.md): Released features and explicit alpha boundaries.

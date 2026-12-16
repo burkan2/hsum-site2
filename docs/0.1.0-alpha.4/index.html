@@ -49,7 +49,8 @@ download, no network.</p>
 <p><strong>Alpha</strong></p>
 <p>This documents <code>0.1.0-alpha.4</code>. Supported release archives are macOS
 arm64 and Linux x86_64 on local filesystems. The crate is not published to crates.io.
-See <a href="#boundaries">boundaries</a> for what is deliberately absent.</p>
+Check the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">dependency advisories</a>
+and <a href="#boundaries">supported features</a> before installing.</p>
 </div>
 
 <div class="note">
@@ -59,7 +60,7 @@ in-flight MCP pagination after upgrading because cursors are release-bound.</p>
 </div>
 
 <div class="cards">
-  <div class="card"><h3><a href="quickstart/">Quickstart</a></h3><p>Install, index a repo, and run your first search in about five minutes.</p></div>
+  <div class="card"><h3><a href="quickstart/">Quickstart</a></h3><p>Install, index a repository and open your first citation.</p></div>
   <div class="card"><h3><a href="concepts/">Concepts</a></h3><p>Generations, citations, trust bindings, and why evidence is immutable.</p></div>
   <div class="card"><h3><a href="agents/">Connect an agent</a></h3><p>Install Codex once for repository-aware tools, or configure another MCP client.</p></div>
   <div class="card"><h3><a href="cli/">CLI reference</a></h3><p>Every command and flag in the alpha.4 surface.</p></div>
@@ -76,8 +77,8 @@ addressed by an immutable citation that resolves to exact bytes at an exact revi
   <li><strong>Search</strong> combines exact identifier matching, conservative quoted-phrase matching, and lexical BM25.</li>
   <li><strong>Get</strong> resolves an <code>hsum://v1</code> citation back to the exact bytes that were indexed.</li>
 </ol>
-<p>Retrieval is deterministic. The same query against the same generation returns the
-same passages in the same order.</p>
+<p>See <a href="/#replay">what happens to a saved citation after a file changes</a>
+or <a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">run the same check locally</a>.</p>
 
 <h2 id="boundaries">Boundaries</h2>
 <p>Absent in alpha.4, deliberately — so you can rely on what is present:</p>

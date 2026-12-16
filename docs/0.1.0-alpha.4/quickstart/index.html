@@ -41,35 +41,47 @@
     <p class="crumbs"><a href="/">hSUM</a> / <a href="/docs/0.1.0-alpha.4/">docs 0.1.0-alpha.4</a> / quickstart</p>
 
 <h1>Quickstart</h1>
-<p class="lede">From a clean checkout to a cited search result. Nothing leaves your machine.</p>
+<p class="lede">Run a local search and reopen the passage after an edit.</p>
 
 <h2>Requirements</h2>
 <ul>
   <li>macOS arm64 or Linux x86_64</li>
-  <li>A local repository to index</li>
+  <li>A disposable checkout of a public Git repository on local storage</li>
+  <li>For the Codex installer, a working Codex CLI and <code>shasum</code></li>
 </ul>
+<p>Review the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">open dependency advisories</a>
+and <a href="https://github.com/burkan2/hSUM#verifying-a-release">release verification steps</a>.
+For a CLI-only trial, extract the verified archive, put <code>hsum</code> on
+your PATH and skip to step 2.</p>
 
 <h2>1. Install and connect Codex</h2>
-<p>Run these commands from the Git repository you want hSUM to index. The
-version-pinned installer verifies the release archive, installs without
-<code>sudo</code>, registers one user-wide Codex MCP server, activates this exact
-repository, and completes an end-to-end citation probe.</p>
-<pre><code>version=0.1.0-alpha.4
-base_url="https://github.com/burkan2/hSUM/releases/download/v$version"
-curl -fsSLO "$base_url/install-hsum.sh"
-curl -fsSLO "$base_url/SHA256SUMS"
-grep ' install-hsum.sh$' SHA256SUMS | shasum -a 256 -c -
-bash install-hsum.sh --activate . --confirm</code></pre>
+<p>The installer writes a user-level binary, registers a user-wide Codex MCP
+server, adds agent guidance and indexes the current repository. hSUM stores
+copies of eligible files locally. A cloud client may send returned passages
+to its provider. Only activate repositories you are authorized to share.</p>
 <div class="note warn">
-<p><strong>Unsigned macOS prerelease</strong></p>
-<p>The linker-generated ad-hoc signature passes <code>codesign --verify</code>, but
-the alpha.4 binary has no Developer ID identity and is not notarized. On first launch,
-the installer requires the explicit <code>--allow-unnotarized-alpha</code> flag after
-you verify its checksum and read this warning.</p>
+<p><strong>macOS arm64</strong></p>
+<p>The release tag is GPG-signed. The Mac executable lacks Developer ID signing
+and notarization. If you accept this limitation, add
+<code>--allow-unnotarized-alpha</code> after <code>--confirm</code> below.
+Otherwise the installer can stop at the macOS warning.</p>
 </div>
-<p>On macOS, repeat the final command as:</p>
-<pre><code>bash install-hsum.sh --activate . --confirm --allow-unnotarized-alpha</code></pre>
-<p>Confirm the installed integration at any time:</p>
+<p>Run this from your chosen repository. The installer and manifest download
+to a temporary directory. A failed checksum stops installation.</p>
+<pre><code>(
+set -eu
+install_tmp="$(mktemp -d)"
+trap 'rm -rf "$install_tmp"' EXIT
+release="https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4"
+curl -fsSL "$release/install-hsum.sh" -o "$install_tmp/install-hsum.sh"
+curl -fsSL "$release/SHA256SUMS" -o "$install_tmp/SHA256SUMS"
+(
+  cd "$install_tmp"
+  grep ' install-hsum.sh$' SHA256SUMS | shasum -a 256 -c -
+)
+bash "$install_tmp/install-hsum.sh" --activate . --confirm
+)</code></pre>
+<p>Once the install directory is on your PATH, check the integration.</p>
 <pre><code>hsum --version
 hsum integration status codex --json</code></pre>
 
@@ -112,6 +124,9 @@ without writing anything.</p>
 </div>
 
 <h2>3. Search</h2>
+<p>Choose a phrase from your own checkout. This example uses a sample
+authentication module. Replace abbreviated citations with the complete URI
+printed by your search.</p>
 <pre><code>hsum search 'bearer token'</code></pre>
 <pre><code>1  repo://src/auth.rs:1-4  [metadata_unchanged]
    BM25 #1
@@ -135,7 +150,11 @@ which most shells will otherwise interpret.</p>
 <p>hSUM has no file watcher in alpha.4. Re-run <code>ingest</code> after changing files:</p>
 <pre><code>hsum ingest</code></pre>
 <p>Each run commits one atomic generation. Existing citations keep resolving to the
-revision they pinned.</p>
+revision they pinned while the index retains it. Run
+<code>hsum get '&lt;saved citation&gt;' --verify-source-hash</code> to check
+the live file against that revision.</p>
+<p>To remove the user-wide Codex registration, run
+<code>hsum integration uninstall codex --confirm</code>. Local indexes remain.</p>
 
 <h2>Upgrading an alpha.1 index</h2>
 <p>Indexes created by alpha.1 use an older indexing pipeline. If a command reports

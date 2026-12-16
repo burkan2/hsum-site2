@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>hSUM — local evidence for agents</title>
-  <meta name="description" content="hSUM is a local evidence engine for agents: exact passage retrieval with citations, project-scoped, offline after build.">
+  <title>hSUM — Local code search with citations for coding agents</title>
+  <meta name="description" content="Search a local repository and reopen the exact passage your coding agent cited, even after edits. Try the hSUM alpha through the CLI or read-only MCP tools.">
   <link rel="canonical" href="https://hsum.burkankale.com/">
   <link rel="icon" href="https://www.burkankale.com/favicon.png" type="image/png">
   <meta name="theme-color" content="#000A68">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="hSUM — local evidence for agents">
-  <meta property="og:description" content="Stateful Understanding &amp; Memory. Exact passage retrieval with citations, project-scoped, offline after build.">
+  <meta property="og:title" content="hSUM — Local code search with citations for coding agents">
+  <meta property="og:description" content="Search a local repository and reopen the exact passage your coding agent cited, even after edits. Try the hSUM alpha through the CLI or read-only MCP tools.">
   <meta property="og:url" content="https://hsum.burkankale.com/">
   <meta property="og:image" content="https://hsum.burkankale.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="hSUM wordmark over a blue engraving of three classical figures">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,14 +31,11 @@
 body{margin:0;background:var(--ink);color:var(--white);font-family:'Cormorant Garamond',Georgia,serif;}
 a{color:var(--lav);text-decoration:none}
 a:hover{color:var(--white)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 ::selection{background:#3A22FF;color:var(--white)}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes starfly{
-  from{transform:translate(-50%,-50%) scale(0.5) rotate(0deg);opacity:0.5}
-  to{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.25) rotate(45deg);opacity:0}
-}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media (prefers-reduced-motion:reduce){.cur,.star{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none !important}}
 
 .bg-art{position:fixed;top:0;left:0;width:100%;height:calc(100vh + 40px);object-fit:cover;object-position:center top;opacity:0.48;will-change:transform;pointer-events:none}
 .veil{position:fixed;inset:0;background:radial-gradient(46% 54% at 50% 50%, rgba(0,10,104,0.86) 0%, rgba(0,10,104,0.52) 52%, rgba(0,10,104,0.12) 100%);pointer-events:none}
@@ -46,6 +46,8 @@ a:hover{color:var(--white)}
 .prog .pdot{position:absolute;left:0%;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--white);box-shadow:0 0 18px rgba(255,255,255,0.7);transform:translateX(-50%)}
 
 .page{position:relative}
+main{background:linear-gradient(transparent,rgba(0,10,104,.65) 110px,rgba(0,10,104,.65) calc(100% - 110px),transparent)}
+a:focus-visible{outline:2px solid white;outline-offset:5px}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:30px 44px;font-family:var(--mono);font-size:13px;letter-spacing:3px}
 .navl{display:flex;align-items:center;gap:15px}
 .navl .brand{color:var(--white);font-weight:500}
@@ -56,47 +58,73 @@ a:hover{color:var(--white)}
 .navr a:hover{color:var(--white)}
 .navr .n{color:var(--white)}
 
-.hero{min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 24px 22vh}
-.wordmark{display:flex;align-items:baseline;font-weight:700;line-height:1}
-.wordmark .h{font-size:min(29.5vw,clamp(123px,15.6vw,197px));color:var(--lav)}
-.wordmark .cap{font-size:min(36vw,clamp(150px,19vw,240px));color:var(--white);letter-spacing:2px}
+.hero{min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 20px 12vh}
+.wordmark{margin:0;display:flex;align-items:baseline;font-weight:700;line-height:1}
+.wordmark .h{font-size:min(27vw,clamp(123px,15.6vw,197px));color:var(--lav)}
+.wordmark .cap{font-size:min(33vw,clamp(150px,19vw,240px));color:var(--white);letter-spacing:2px}
 .sub{font-family:var(--mono);font-size:clamp(13px,1.3vw,19px);letter-spacing:6px;color:var(--lav);text-align:center}
 .cta-wrap{position:relative;margin-top:26px}
 .btn{position:relative;display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14px;letter-spacing:3px;color:var(--ink);background:var(--white);padding:14px 26px 13px;box-shadow:0 14px 40px rgba(3,0,46,0.36)}
 .btn:hover{background:var(--lav-2);color:var(--ink)}
 .btn-ghost{display:inline-flex;align-items:center;font-family:var(--mono);font-size:14px;letter-spacing:3px;color:var(--lav);border:1px solid var(--edge);padding:13px 22px 12px}
 .btn-ghost:hover{color:var(--white);border-color:rgba(255,255,255,0.6)}
-.star{position:absolute;left:50%;top:50%;color:var(--white);pointer-events:none;animation:starfly 1s ease-out both}
-
 .sec{max-width:900px;margin:0 auto;padding-left:44px;padding-right:44px;text-align:center}
-.statement{max-width:1150px;padding-top:40px;padding-bottom:40px}
-.kick{font-size:clamp(20px,2.2vw,30px);font-weight:650;line-height:0.94;letter-spacing:3px;color:var(--lav)}
-.head{font-size:clamp(38px,6.6vw,96px);font-weight:650;line-height:0.94;letter-spacing:2px;color:var(--white);text-shadow:0 18px 50px rgba(3,0,46,0.34);margin-top:18px}
-.head .dim{color:var(--dusk)}
-.lede{font-style:italic;font-size:30px;color:var(--white);opacity:0.5;margin-top:30px}
-
+h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 auto 24px;text-wrap:balance}
+.promise{max-width:670px;text-align:center;font-size:clamp(24px,2.6vw,34px);line-height:1.16;margin:8px 0 0;text-wrap:balance}
+.hero .cta-wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:6px}
+.hero .btn-ghost{background:rgba(3,0,46,.42)}
+.hero-result{text-wrap:balance;font:500 13px/1.7 var(--mono);text-align:center;letter-spacing:.5px}
+.hero-result b{color:white}
+.proof,.join{max-width:1060px;padding-block:84px 55px}
+.details{font:400 14px/1.8 var(--mono);color:var(--lav-2);max-width:740px;margin:18px auto;text-wrap:pretty}
+.details a,.join a,.proof a,.hero-result{text-decoration:underline;text-underline-offset:4px}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(3,0,46,.76);border-block:1px solid var(--edge);padding:32px 0;margin:36px auto}
+.figures div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;padding:0 8px}
+.figures div+div{border-left:1px solid var(--edge)}
+.figures dt{font:500 14px/1.6 var(--mono);color:var(--lav)}
+.figures dd{margin:0 0 12px;font-size:clamp(52px,7vw,90px);font-weight:600;line-height:1;font-variant-numeric:lining-nums}
+.example{margin:32px auto 0;text-align:left;background:var(--abyss);border:1px solid var(--edge);padding:24px 30px;max-width:740px;font:14px/1.8 var(--mono);overflow-wrap:anywhere}
+.example strong{color:var(--lav);font-weight:500}
+.example code{font:inherit}
+.example p{margin:8px 0}
+.example .after{padding-top:12px;margin-top:12px;border-top:1px solid var(--edge)}
+.join .links{margin:32px 0 0;font-size:14px}
 .termsec{padding-top:70px;padding-bottom:30px}
-.seclabel{font-family:var(--mono);font-size:13px;letter-spacing:4px;color:var(--lav);margin-bottom:28px}
+.seclabel{text-wrap:balance;font-family:var(--mono);font-size:13px;letter-spacing:4px;color:var(--lav);margin-bottom:28px}
 .seclabel .n{color:var(--white)}
 .term{background:var(--abyss);border:1px solid var(--edge);border-radius:16px;box-shadow:0 40px 120px rgba(3,0,46,0.7), inset 0 1px 0 rgba(255,255,255,0.07);overflow:hidden;font-family:var(--mono);text-align:left}
-.term-bar{height:40px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--rule)}
+.term-bar{min-height:40px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--rule)}
 .term-bar .d{width:13px;height:13px;border-radius:50%}
 .term-bar .d1{background:#1F00D0}
 .term-bar .d2{background:var(--slate)}
 .term-bar .d3{background:var(--white)}
 .term-bar .title{margin-left:12px;font-size:14px;color:var(--lav);letter-spacing:1px}
 .term-body{padding:26px 30px;font-size:16.5px;line-height:2.0}
-#term1 .term-body{min-height:260px}
+#term1 .term-body{padding:0}
 #term2 .term-body{min-height:170px}
 .tl{white-space:pre-wrap}
 .tp{color:var(--lav-2)}
 .cur{display:inline-block;width:9px;height:16px;background:var(--cursor);vertical-align:-2px;margin-left:3px;animation:blink 1.7s step-end infinite}
-.term-note{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--slate);margin-top:20px}
-
-.claims{padding-top:60px;padding-bottom:40px}
-.claim{padding:26px 0;border-bottom:1px solid var(--line)}
-.claim-t{font-size:clamp(28px,3vw,42px);font-weight:650;line-height:0.94;color:var(--white)}
-.claim-s{font-family:var(--mono);font-size:12px;letter-spacing:4px;color:var(--lav);margin-top:12px}
+.term-note{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--lav);margin-top:20px}
+.term-copy{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:0;border-left:1px solid var(--rule);align-self:stretch;padding:0 0 0 18px;background:transparent;color:var(--lav);font:600 11px/1 var(--mono);letter-spacing:2px;cursor:pointer}
+.term-copy:hover{color:var(--white)}
+.term-copy.copied{color:var(--white)}
+.term-copy svg{width:14px;height:14px;stroke:currentColor}
+.install-modes{display:flex;border-bottom:1px solid var(--rule);padding:0 18px}
+.install-tab{position:relative;border:0;background:transparent;color:var(--lav);padding:15px 14px 13px;font:600 11px/1 var(--mono);letter-spacing:2px;cursor:pointer}
+.install-tab:hover{color:var(--lav)}
+.install-tab[aria-selected="true"]{color:var(--white)}
+.install-tab[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--white);box-shadow:0 0 14px rgba(255,255,255,0.5)}
+.term-copy:focus-visible,.install-tab:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.install-panel{padding:24px 28px 26px}
+.install-panel[hidden]{display:none}
+.install-code{margin:0;overflow-x:auto;color:var(--white);font:500 12.5px/1.75 var(--mono);white-space:pre}
+.install-code.quick{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:14px;line-height:1.8}
+.install-code .nowrap{white-space:nowrap}
+.install-code.agent{color:var(--lav-2);white-space:pre-wrap}
+.install-help{margin:18px 0 0;padding-top:15px;border-top:1px solid var(--rule);color:var(--lav);font:500 11px/1.65 var(--mono);letter-spacing:1px}
+.install-help strong{color:var(--lav-2);font-weight:600}
+.install-help a{text-decoration:underline;text-underline-offset:3px}
 
 .foot{padding:70px 44px 90px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
 .foot .cta-wrap{margin-top:0;margin-bottom:6px}
@@ -116,9 +144,31 @@ a:hover{color:var(--white)}
   .hero{padding-bottom:14vh;gap:18px}
   .sub{letter-spacing:3px;font-size:12px}
   .sec{padding-left:18px;padding-right:18px}
-  .kick{letter-spacing:2px}
-  .head{letter-spacing:1px}
+  .details{font-size:13px;line-height:1.7}
+  .seclabel{font-size:11px;letter-spacing:2px;line-height:1.7}
+  .hero .btn,.hero .btn-ghost{font-size:12px;letter-spacing:1px;padding:13px 15px}
+  .figures{grid-template-columns:1fr;padding:0 16px;margin-block:22px}
+  .figures div{flex-direction:row-reverse;justify-content:space-between;text-align:right;padding:14px 0;gap:12px}
+  .figures div+div{border-left:0;border-top:1px solid var(--edge)}
+  .figures dt{font-size:12px}
+  .figures dd{font-size:42px;margin:0}
+  .example{font-size:12px;padding:16px}
+  .proof,.join{padding-top:46px}
+  .foot{padding-inline:18px}
+  .navl{gap:9px}
+  .nav{letter-spacing:2px}
   .term-body{font-size:12.5px;padding:16px 14px;line-height:1.9}
+  #term1 .term-body{padding:0}
+  .term-bar{padding:0 14px}
+  .term-bar .d{width:10px;height:10px}
+  .term-bar .title{display:none}
+  .term-copy{padding:0 12px;font-size:10px;letter-spacing:1px}
+  .install-modes{padding:0 6px}
+  .install-tab{padding-left:10px;padding-right:10px;font-size:10px;letter-spacing:1.5px}
+  .install-tab[aria-selected="true"]::after{left:10px;right:10px}
+  .install-panel{padding:20px 14px 22px}
+  .install-code{font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  .install-help{font-size:10px}
   .prog{left:18px;right:18px}
   .cta-row{flex-direction:column;align-items:center}
 }
@@ -142,58 +192,85 @@ a:hover{color:var(--white)}
         <span class="tag">LOCAL EVIDENCE SYSTEM</span>
       </div>
       <div class="navr">
-        <a href="#install"><span class="n">01</span> // INSTALL</a>
-        <a href="https://github.com/burkan2/hSUM" rel="noopener"><span class="n">02</span> // GITHUB</a>
+        <a href="#replay"><span class="n">01</span> // REPLAY</a>
+        <a href="#install"><span class="n">02</span> // INSTALL</a>
         <a href="/docs/0.1.0-alpha.4/"><span class="n">03</span> // DOCS</a>
+        <a href="#contribute"><span class="n">04</span> // CONTRIBUTE</a>
       </div>
     </nav>
 
     <header class="hero">
-      <div class="wordmark" aria-label="hSUM">
+      <h1 class="wordmark" aria-label="hSUM">
         <span class="h">h</span><span class="cap">S</span><span class="cap">U</span><span class="cap">M</span>
-      </div>
+      </h1>
       <div class="sub">STATEFUL UNDERSTANDING &amp; MEMORY</div>
+      <p class="promise">Reopen the exact code your agent cited, even after the file changes.</p>
       <div class="cta-wrap" id="ctaHero">
+        <a class="btn-ghost" href="#install">TRY ALPHA.4</a>
         <a class="btn gh" href="https://github.com/burkan2/hSUM" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 16 16" fill="#000A68" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
-          <span>VIEW ON GITHUB</span>
+          <span>GITHUB</span>
         </a>
       </div>
+      <a class="hero-result" href="#replay"><b>50/50</b> citations reopened after edits to 22 files ↓</a>
     </header>
 
-    <section class="sec statement">
-      <div class="kick">CHAT CONTEXT ENDS.</div>
-      <div class="head">YOUR AGENT MUST<br><span class="dim">OPEN THE CITATION.</span></div>
-      <div class="lede">hSUM adds a citation to each answer.</div>
+    <main>
+    <section id="replay" class="sec proof">
+      <div class="seclabel">01 // CITATION REPLAY · ALPHA.4 · MACOS ARM64</div>
+      <h2>What happens when the code moves?</h2>
+      <p class="details">We indexed 46 Rust files from hSUM itself, then saved the first 50 results for <code>pub</code> out of 1,070 indexed passages. We added one line to each matching file, refreshed the index and reopened the citations.</p>
+      <dl class="figures">
+        <div><dt>files edited</dt><dd>22</dd></div>
+        <div><dt>passages preserved</dt><dd>50/50</dd></div>
+        <div><dt>source changes flagged</dt><dd>50/50</dd></div>
+      </dl>
+      <div class="example">
+        <strong>src/mcp.rs · one saved result</strong>
+        <p><code>1592 &nbsp; pub struct EvidencePassageOutput {</code></p>
+        <p class="after"><strong>After the edit</strong> · the declaration moves to line 1593.</p>
+        <p><code>hsum get '&lt;saved citation&gt;' --verify-source-hash</code></p>
+        <p>The original passage opens. The live file hash reports <strong>changed</strong>.</p>
+      </div>
+      <p class="details">One query in one repository. This checks citation integrity only. The original local index must retain the revision.</p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">Repeat the check</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
     </section>
 
     <section id="install" class="sec termsec">
-      <div class="seclabel"><span class="n">01</span> // INSTALL · VERIFY · ACTIVATE</div>
+      <div class="seclabel"><span class="n">02</span> // MACOS ARM64 · LINUX X86_64</div>
+      <h2>Try hSUM in one repository</h2>
+      <p class="details">Start with a disposable public checkout. <a href="https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4">Alpha.4</a> has a GPG-signed tag, checksums and archive SBOM attestations. The Mac binary lacks Developer ID signing and notarization. <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">Review open dependency advisories</a> before installing.</p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM#quickstart">Use just the CLI</a> or install for Codex below. The installer sets up a user-wide MCP registration and agent guidance. The index stores eligible files locally. A cloud agent may send passages to its provider.</p>
       <div class="term" id="term1">
-        <div class="term-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="title">hsum · build</span></div>
+        <div class="term-bar">
+          <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+          <span class="title" id="installTitle">hsum · ask your agent</span>
+          <button class="term-copy" id="installCopy" type="button" aria-describedby="copyStatus">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1.5"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-10A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17H8"></path></svg>
+            <span id="copyLabel">COPY PROMPT</span>
+          </button>
+          <span class="sr-only" id="copyStatus" role="status" aria-live="polite" hidden></span>
+        </div>
         <div class="term-body">
-          <noscript>
-            <div class="tl"><span class="tp">❯ </span>bash install-hsum.sh --activate . --confirm</div>
-            <div class="tl" style="color:#CBD1FF">checksum verified · installed without sudo</div>
-            <div class="tl" style="color:#CBD1FF">Codex MCP registration: current</div>
-            <div class="tl" style="color:#CBD1FF">repository activated · generation g1 active</div>
-            <div class="tl" style="color:#D7DCFF">four tools · citation round trip: ok</div>
-          </noscript>
+          <div class="install-modes" role="tablist" aria-label="Installation method">
+            <button class="install-tab" id="terminalTab" type="button" role="tab" aria-selected="false" aria-controls="terminalPanel" data-copy-label="COPY INSTALL" data-title="hsum · terminal install" tabindex="-1">TERMINAL</button>
+            <button class="install-tab" id="agentTab" type="button" role="tab" aria-selected="true" aria-controls="agentPanel" data-copy-label="COPY PROMPT" data-title="hsum · ask your agent">ASK YOUR AGENT</button>
+          </div>
+          <div class="install-panel" id="terminalPanel" role="tabpanel" aria-labelledby="terminalTab" hidden>
+            <pre class="install-code quick" id="terminalInstall"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4/install-hsum.sh | <span class="nowrap">bash -s</span> -- --activate . --confirm</code></pre>
+            <p class="install-help"><strong>RUN FROM THE CHECKOUT.</strong> This trusts HTTPS for the installer and verifies the binary checksum. On macOS, append <code>--allow-unnotarized-alpha</code> only if you accept the warning. <a href="/docs/0.1.0-alpha.4/quickstart/">Verify the installer first.</a></p>
+          </div>
+          <div class="install-panel" id="agentPanel" role="tabpanel" aria-labelledby="agentTab">
+            <pre class="install-code agent" id="agentInstall"><code>Install and smoke-test hSUM 0.1.0-alpha.4 (https://github.com/burkan2/hSUM) for the current Git repository. User-level installation, user-level hSUM state, agent guidance and one Codex MCP registration are in scope. Leave repository files unchanged. Confirm this is macOS arm64 or Linux x86_64. Download `install-hsum.sh` and `SHA256SUMS` from the exact `v0.1.0-alpha.4` GitHub release, verify the installer's SHA-256 entry before running it, and review the script. Run it with `--activate . --confirm`. On macOS, explain that this alpha is not Apple-notarized and add `--allow-unnotarized-alpha` only after I explicitly approve that required acknowledgement. Verify that installation reports four read-only tools and a successful citation round trip, and that `hsum integration status codex --json` reports both the registration and agent policy as `current`. Do not ask me to copy TOML, edit Codex configuration, or restart Codex. Report each command and result, including any failure. Documentation is at https://hsum.burkankale.com/docs/0.1.0-alpha.4/ and https://hsum.burkankale.com/llms.txt.</code></pre>
+            <p class="install-help"><strong>PASTE INTO A CODING AGENT OPENED IN YOUR REPOSITORY.</strong> The prompt requires review, explicit macOS approval, and a verified citation round trip.</p>
+          </div>
+          <noscript><p class="install-help"><a href="/docs/0.1.0-alpha.4/quickstart/">Open the terminal quickstart without JavaScript.</a></p></noscript>
         </div>
       </div>
-      <div class="term-note">MACOS ARM64 &amp; LINUX X86_64 · CHECKSUMS PUBLISHED · NO NETWORK AFTER INSTALL</div>
-    </section>
-
-    <section class="sec claims">
-      <div class="claim"><div class="claim-t">RUNS ON YOUR MACHINE.</div><div class="claim-s">01 / 05 · LOCAL · PROJECT-SCOPED · READ-ONLY</div></div>
-      <div class="claim"><div class="claim-t">READS YOUR PROJECT FILES.</div><div class="claim-s">02 / 05 · LOCAL · PROJECT-SCOPED · READ-ONLY</div></div>
-      <div class="claim"><div class="claim-t">WORKS WITH YOUR MODEL.</div><div class="claim-s">03 / 05 · LOCAL · PROJECT-SCOPED · READ-ONLY</div></div>
-      <div class="claim"><div class="claim-t">STORES A SQLITE INDEX.</div><div class="claim-s">04 / 05 · LOCAL · PROJECT-SCOPED · READ-ONLY</div></div>
-      <div class="claim"><div class="claim-t">SEARCHES WITHOUT NETWORK ACCESS.</div><div class="claim-s">05 / 05 · LOCAL · PROJECT-SCOPED · READ-ONLY</div></div>
     </section>
 
     <section id="connect" class="sec termsec">
-      <div class="seclabel"><span class="n">02</span> // CONNECT YOUR AGENT · CLI + MCP</div>
+      <h2 class="seclabel"><span class="n">03</span> // CHECK THE CODEX CONNECTION</h2>
       <div class="term" id="term2">
         <div class="term-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="title">hsum · connect</span></div>
         <div class="term-body">
@@ -206,6 +283,18 @@ a:hover{color:var(--white)}
         </div>
       </div>
     </section>
+
+    <section id="contribute" class="sec join">
+      <div class="seclabel">04 // CONTRIBUTE</div>
+      <h2>What did you look up?</h2>
+      <p class="details">Share a public example of a citation that helped, or a query that missed. Leave private code and paths out. A one-line docs fix or a draft PR is welcome.</p>
+      <div class="links">
+        <a href="https://github.com/burkan2/hSUM/issues/new?title=Use%20case%3A%20">Share a use case ↗</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/docs/optional-integration.md">Propose an optional integration ↗</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/CONTRIBUTING.md">Make a first change ↗</a>
+      </div>
+    </section>
+    </main>
 
     <footer class="foot">
       <div class="cta-wrap" id="ctaFoot">
@@ -222,7 +311,8 @@ a:hover{color:var(--white)}
       <div class="links">
         <a href="https://github.com/burkan2/hSUM" rel="noopener">GitHub</a>
         <a href="/docs/0.1.0-alpha.4/">Docs</a>
-        <a href="https://github.com/burkan2/hSUM/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/assets/brand/README.md">Brand guide</a>
         <span class="lic">MIT OR Apache-2.0</span>
       </div>
     </footer>
@@ -231,16 +321,8 @@ a:hover{color:var(--white)}
   <script>
   (function () {
     'use strict';
-    var GH = 'https://github.com/burkan2/hSUM';
     var motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var script1 = [
-      { type: 'cmd', text: 'bash install-hsum.sh --activate . --confirm' },
-      { type: 'out', text: 'checksum verified · installed without sudo', color: '#CBD1FF' },
-      { type: 'out', text: 'Codex MCP registration: current', color: '#CBD1FF' },
-      { type: 'out', text: 'repository activated · generation g1 active', color: '#CBD1FF' },
-      { type: 'out', text: 'four tools · citation round trip: ok', color: '#D7DCFF' }
-    ];
     var script2 = [
       { type: 'cmd', text: 'hsum integration status codex' },
       { type: 'out', text: 'registration: current · agent policy: current', color: '#CBD1FF' },
@@ -302,59 +384,100 @@ a:hover{color:var(--white)}
       io.observe(el);
     }
 
-    var term1 = makeTerm('term1');
     var term2 = makeTerm('term2');
-    observeOnce(document.getElementById('install'), function () {
-      if (term1.started) return; term1.started = true; runScript(term1, script1);
-    });
     observeOnce(document.getElementById('connect'), function () {
       if (term2.started) return; term2.started = true; runScript(term2, script2);
     });
 
-    var STARS = [
-      { tx: '-110px', ty: '-70px', s: '15px', d: '0s' },
-      { tx: '-60px', ty: '-105px', s: '12px', d: '0.06s' },
-      { tx: '5px', ty: '-120px', s: '17px', d: '0.02s' },
-      { tx: '70px', ty: '-100px', s: '12px', d: '0.1s' },
-      { tx: '120px', ty: '-55px', s: '15px', d: '0.05s' },
-      { tx: '-135px', ty: '-15px', s: '11px', d: '0.12s' },
-      { tx: '140px', ty: '-10px', s: '11px', d: '0.08s' },
-      { tx: '0px', ty: '-70px', s: '10px', d: '0.16s' }
-    ];
+    var installTabs = Array.prototype.slice.call(document.querySelectorAll('.install-tab'));
+    var installCopy = document.getElementById('installCopy');
+    var copyLabel = document.getElementById('copyLabel');
+    var copyStatus = document.getElementById('copyStatus');
+    var installTitle = document.getElementById('installTitle');
+    var copyResetTimer = null;
 
-    function burst(wrap) {
-      var frag = document.createDocumentFragment();
-      STARS.forEach(function (st) {
-        var sp = document.createElement('span');
-        sp.className = 'star';
-        sp.textContent = '★';
-        sp.style.setProperty('--tx', st.tx);
-        sp.style.setProperty('--ty', st.ty);
-        sp.style.fontSize = st.s;
-        sp.style.animationDelay = st.d;
-        sp.setAttribute('aria-hidden', 'true');
-        frag.appendChild(sp);
-      });
-      wrap.appendChild(frag);
-      setTimeout(function () {
-        Array.prototype.forEach.call(wrap.querySelectorAll('.star'), function (s) { s.remove(); });
-      }, 1400);
+    function activeInstallPanel() {
+      var activeTab = document.querySelector('.install-tab[aria-selected="true"]');
+      return activeTab ? document.getElementById(activeTab.getAttribute('aria-controls')) : null;
     }
 
-    ['ctaHero', 'ctaFoot'].forEach(function (id) {
-      var wrap = document.getElementById(id);
-      if (!wrap) return;
-      var link = wrap.querySelector('a.gh');
-      link.addEventListener('click', function (e) {
-        if (!motion) return;
-        e.preventDefault();
-        if (wrap.dataset.bursting) return;
-        wrap.dataset.bursting = '1';
-        burst(wrap);
-        setTimeout(function () {
-          window.open(GH, '_blank', 'noopener');
-          delete wrap.dataset.bursting;
-        }, 950);
+    function selectInstallTab(nextTab) {
+      if (copyResetTimer) {
+        clearTimeout(copyResetTimer);
+        copyResetTimer = null;
+      }
+      installTabs.forEach(function (tab) {
+        var selected = tab === nextTab;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+      });
+      copyLabel.textContent = nextTab.dataset.copyLabel;
+      installTitle.textContent = nextTab.dataset.title;
+      installCopy.classList.remove('copied');
+      copyStatus.hidden = true;
+    }
+
+    installTabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { selectInstallTab(tab); });
+      tab.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        var direction = event.key === 'ArrowRight' ? 1 : -1;
+        var next = installTabs[(index + direction + installTabs.length) % installTabs.length];
+        selectInstallTab(next);
+        next.focus();
+      });
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try {
+          if (!document.execCommand('copy')) throw new Error('copy command failed');
+          resolve();
+        } catch (error) {
+          reject(error);
+        } finally {
+          field.remove();
+        }
+      });
+    }
+
+    installCopy.addEventListener('click', function () {
+      var panel = activeInstallPanel();
+      var code = panel && panel.querySelector('code');
+      if (!code) return;
+      var activeTab = document.querySelector('.install-tab[aria-selected="true"]');
+      var originalLabel = activeTab ? activeTab.dataset.copyLabel : copyLabel.textContent;
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyText(code.textContent.trim()).then(function () {
+        installCopy.classList.add('copied');
+        copyLabel.textContent = 'COPIED ✓';
+        copyStatus.hidden = false;
+        copyStatus.textContent = originalLabel === 'COPY PROMPT'
+          ? 'Agent installation prompt copied.'
+          : 'Terminal installation command copied.';
+        copyResetTimer = setTimeout(function () {
+          var selectedTab = document.querySelector('.install-tab[aria-selected="true"]');
+          installCopy.classList.remove('copied');
+          copyLabel.textContent = selectedTab ? selectedTab.dataset.copyLabel : originalLabel;
+          copyStatus.hidden = true;
+          copyResetTimer = null;
+        }, 2200);
+      }).catch(function () {
+        copyLabel.textContent = 'SELECT TEXT';
+        copyStatus.hidden = false;
+        copyStatus.textContent = 'Copy failed. Select the text and copy it manually.';
       });
     });
 
