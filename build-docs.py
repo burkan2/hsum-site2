@@ -109,7 +109,7 @@ download, no network.</p>
 <p><strong>Alpha</strong></p>
 <p>This documents <code>0.1.0-alpha.4</code>. Supported release archives are macOS
 arm64 and Linux x86_64 on local filesystems. The crate is not published to crates.io.
-Check the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">dependency advisories</a>
+Check the <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/SECURITY.md#alpha4-dependency-review">dependency advisories</a>
 and <a href="#boundaries">supported features</a> before installing.</p>
 </div>
 
@@ -138,7 +138,7 @@ addressed by an immutable citation that resolves to exact bytes at an exact revi
   <li><strong>Get</strong> resolves an <code>hsum://v1</code> citation back to the exact bytes that were indexed.</li>
 </ol>
 <p>See <a href="/#replay">what happens to a saved citation after a file changes</a>
-or <a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">run the same check locally</a>.</p>
+or <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/docs/citation-replay.md">run the same check locally</a>.</p>
 
 <h2 id="boundaries">Boundaries</h2>
 <p>Absent in alpha.4, deliberately — so you can rely on what is present:</p>
@@ -174,8 +174,8 @@ write("quickstart/", "Quickstart", "Install hSUM, index a repository, and run yo
   <li>A disposable checkout of a public Git repository on local storage</li>
   <li>For the Codex installer, a working Codex CLI and <code>shasum</code></li>
 </ul>
-<p>Review the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">open dependency advisories</a>
-and <a href="https://github.com/burkan2/hSUM#verifying-a-release">release verification steps</a>.
+<p>Review the <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/SECURITY.md#alpha4-dependency-review">open dependency advisories</a>
+and <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/README.md#verifying-a-release">release verification steps</a>.
 For a CLI-only trial, extract the verified archive, put <code>hsum</code> on
 your PATH and skip to step 2.</p>
 
