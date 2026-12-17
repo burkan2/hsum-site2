@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hsum.burkankale.com/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/quickstart/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/concepts/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/agents/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/mcp/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/cli/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/errors/</loc></url>
-  <url><loc>https://hsum.burkankale.com/docs/0.1.0-alpha.4/troubleshooting/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/quickstart/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/concepts/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/agents/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/mcp/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/cli/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/errors/</loc></url>
+  <url><loc>https://hsum.burkankale.com/docs/0.5.0/troubleshooting/</loc></url>
 </urlset>

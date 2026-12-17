@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>hSUM · AI code search with citations</title>
+  <title>hSUM v0.5 now out · AI code search with citations</title>
   <meta name="description" content="Search your code locally and reopen the lines your AI cited after edits. Experimental hybrid search was 12.4× faster than QMD across 100 searches.">
   <link rel="canonical" href="https://hsum.burkankale.com/">
   <link rel="icon" href="https://www.burkankale.com/favicon.png" type="image/png">
   <meta name="theme-color" content="#000A68">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="hSUM · AI code search with citations">
+  <meta property="og:title" content="hSUM v0.5 now out · AI code search with citations">
   <meta property="og:description" content="Search your code locally and reopen the lines your AI cited after edits. Experimental hybrid search was 12.4× faster than QMD across 100 searches.">
   <meta property="og:url" content="https://hsum.burkankale.com/">
   <meta property="og:image" content="https://hsum.burkankale.com/assets/og.jpg">
@@ -210,12 +210,12 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
       <div class="navl">
         <span class="brand">hSUM</span>
         <span class="tick"></span>
-        <a class="tag" href="/docs/0.5.0/">v0.5 preview ↗</a>
+        <a class="tag" href="https://github.com/burkan2/hSUM/releases/tag/v0.5.0">v0.5 now out ↗</a>
       </div>
       <div class="navr">
         <a href="#results"><span class="n">01</span> // RESULTS</a>
         <a href="#install"><span class="n">02</span> // INSTALL</a>
-        <a href="/docs/0.1.0-alpha.4/"><span class="n">03</span> // DOCS</a>
+        <a href="/docs/0.5.0/"><span class="n">03</span> // DOCS</a>
         <a href="#contribute"><span class="n">04</span> // CONTRIBUTE</a>
       </div>
     </nav>
@@ -232,8 +232,8 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
         <div>QMD<i style="--amount:100%"></i><span>6.90 s</span></div>
       </div>
       <div class="edition">
-        <a class="btn" href="#install">Try hSUM ↓</a>
-        <p>The current release gives your AI local keyword search. Reopen the exact lines it cited, even after edits.</p>
+        <a class="btn" href="#install">Try hSUM v0.5 ↓</a>
+        <p>v0.5 gives your AI local keyword search. Reopen the exact lines it cited, even after edits.</p>
       </div>
     </header>
 
@@ -248,17 +248,17 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
         <div>ripgrep<i style="--amount:33%"></i><span>33/100</span></div>
       </div>
       <hr>
-      <div class="seclabel">v0.5 PREVIEW · KEYWORD SEARCH · 25 SEARCHES ON THREE FRESH INDEXES</div>
+      <div class="seclabel">v0.5 KEYWORD SEARCH · 25 SEARCHES ON THREE FRESH INDEXES</div>
       <h2>hSUM ranked a relevant file first <b>71% more often</b> than ripgrep</h2>
       <div class="graph wide">
         <div>hSUM<i style="--amount:48%"></i><span>48%</span></div>
         <div>git grep<i style="--amount:32%"></i><span>32%</span></div>
         <div>ripgrep<i style="--amount:28%"></i><span>28%</span></div>
       </div>
-      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/efd345b44a650b03191e778c220bee9468b61fea/docs/search-benchmarks.md">See all results and test conditions ↗</a></p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/search-benchmarks.md">See all results and test conditions ↗</a></p>
     </section>
     <section id="replay" class="sec proof">
-      <div class="seclabel">v0.5 PREVIEW · CITATION REPLAY · MACOS ARM64</div>
+      <div class="seclabel">CITATION REPLAY · MACOS ARM64</div>
       <h2>All 50 citations still worked after we edited the code.</h2>
       <p class="details">We added a line to each file and refreshed the index. Every citation reopened the original code and flagged the edit.</p>
       <dl class="figures">
@@ -274,14 +274,14 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
         <p>The original passage opens. The live file hash reports <strong>changed</strong>.</p>
       </div>
       <p class="details">You can reopen a citation as long as your local index keeps the original file version.</p>
-      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/efd345b44a650b03191e778c220bee9468b61fea/docs/citation-replay.md">Repeat the check</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">Repeat the check</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
     </section>
 
     <section id="install" class="sec termsec">
       <div class="seclabel"><span class="n">02</span> // MACOS ARM64 · LINUX X86_64</div>
-      <h2>Try hSUM in one repository</h2>
-      <p class="details">Start with a disposable public checkout. <a href="https://github.com/burkan2/hSUM/releases/tag/v0.1.0-alpha.4">Alpha.4</a> has a GPG-signed tag, checksums and archive SBOM attestations. The Mac binary lacks Developer ID signing and notarization. <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/SECURITY.md#alpha4-dependency-review">Review open dependency advisories</a> before installing.</p>
-      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/README.md#quickstart">Use just the CLI</a> or install for Codex below. The installer sets up a user-wide MCP registration and agent guidance. The index stores eligible files locally. A cloud agent may send passages to its provider.</p>
+      <h2>Try hSUM v0.5</h2>
+      <p class="details">Start with a disposable public checkout. <a href="https://github.com/burkan2/hSUM/releases/tag/v0.5.0">v0.5</a> has a GPG-signed tag, checksums and archive SBOM attestations. The Mac binary lacks Developer ID signing and notarization. <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">Review open dependency advisories</a> before installing.</p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/README.md#quickstart">Use just the CLI</a> or install for Codex below. The installer sets up a user-wide MCP registration and agent guidance. The index stores eligible files locally. A cloud agent may send passages to its provider.</p>
       <div class="term" id="term1">
         <div class="term-bar">
           <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
@@ -298,14 +298,14 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
             <button class="install-tab" id="agentTab" type="button" role="tab" aria-selected="true" aria-controls="agentPanel" data-copy-label="COPY PROMPT" data-title="hsum · ask your agent">ASK YOUR AGENT</button>
           </div>
           <div class="install-panel" id="terminalPanel" role="tabpanel" aria-labelledby="terminalTab" hidden>
-            <pre class="install-code quick" id="terminalInstall"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4/install-hsum.sh | <span class="nowrap">bash -s</span> -- --activate . --confirm</code></pre>
-            <p class="install-help"><strong>RUN FROM THE CHECKOUT.</strong> This trusts HTTPS for the installer and verifies the binary checksum. On macOS, append <code>--allow-unnotarized-alpha</code> only if you accept the warning. <a href="/docs/0.1.0-alpha.4/quickstart/">Verify the installer first.</a></p>
+            <pre class="install-code quick" id="terminalInstall"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/burkan2/hSUM/releases/download/v0.5.0/install-hsum.sh | <span class="nowrap">bash -s</span> -- --activate . --confirm</code></pre>
+            <p class="install-help"><strong>RUN FROM THE CHECKOUT.</strong> This trusts HTTPS for the installer and verifies the binary checksum. On macOS, append <code>--allow-unnotarized</code> only if you accept the warning. <a href="/docs/0.5.0/quickstart/">Verify the installer first.</a></p>
           </div>
           <div class="install-panel" id="agentPanel" role="tabpanel" aria-labelledby="agentTab">
-            <pre class="install-code agent" id="agentInstall"><code>Install and smoke-test hSUM 0.1.0-alpha.4 (https://github.com/burkan2/hSUM) for the current Git repository. User-level installation, user-level hSUM state, agent guidance and one Codex MCP registration are in scope. Leave repository files unchanged. Confirm this is macOS arm64 or Linux x86_64. Download `install-hsum.sh` and `SHA256SUMS` from the exact `v0.1.0-alpha.4` GitHub release, verify the installer's SHA-256 entry before running it, and review the script. Run it with `--activate . --confirm`. On macOS, explain that this alpha is not Apple-notarized and add `--allow-unnotarized-alpha` only after I explicitly approve that required acknowledgement. Verify that installation reports four read-only tools and a successful citation round trip, and that `hsum integration status codex --json` reports both the registration and agent policy as `current`. Do not ask me to copy TOML, edit Codex configuration, or restart Codex. Report each command and result, including any failure. Documentation is at https://hsum.burkankale.com/docs/0.1.0-alpha.4/ and https://hsum.burkankale.com/llms.txt.</code></pre>
+            <pre class="install-code agent" id="agentInstall"><code>Install and smoke-test hSUM 0.5.0 (https://github.com/burkan2/hSUM) for the current Git repository. User-level installation, user-level hSUM state, agent guidance and one Codex MCP registration are in scope. Leave repository files unchanged. Confirm this is macOS arm64 or Linux x86_64. Download `install-hsum.sh` and `SHA256SUMS` from the exact `v0.5.0` GitHub release, verify the installer's SHA-256 entry before running it, and review the script. Run it with `--activate . --confirm`. On macOS, explain that this build is not Apple-notarized and add `--allow-unnotarized` only after I explicitly approve that required acknowledgement. Verify that installation reports four read-only tools and a successful citation round trip, and that `hsum integration status codex --json` reports both the registration and agent policy as `current`. Do not ask me to copy TOML, edit Codex configuration, or restart Codex. Report each command and result, including any failure. Documentation is at https://hsum.burkankale.com/docs/0.5.0/ and https://hsum.burkankale.com/llms.txt.</code></pre>
             <p class="install-help"><strong>PASTE INTO A CODING AGENT OPENED IN YOUR REPOSITORY.</strong> The prompt requires review, explicit macOS approval, and a verified citation round trip.</p>
           </div>
-          <noscript><p class="install-help"><a href="/docs/0.1.0-alpha.4/quickstart/">Open the terminal quickstart without JavaScript.</a></p></noscript>
+          <noscript><p class="install-help"><a href="/docs/0.5.0/quickstart/">Open the terminal quickstart without JavaScript.</a></p></noscript>
         </div>
       </div>
     </section>
@@ -331,8 +331,8 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
       <p class="details">Share a public example of a citation that helped, or a query that missed. Leave private code and paths out. A one-line docs fix or a draft PR is welcome.</p>
       <div class="links">
         <a href="https://github.com/burkan2/hSUM/issues/new?title=Use%20case%3A%20">Share a use case ↗</a>
-        <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/docs/optional-integration.md">Propose an optional integration ↗</a>
-        <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/CONTRIBUTING.md">Make a first change ↗</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/docs/optional-integration.md">Propose an optional integration ↗</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/CONTRIBUTING.md">Make a first change ↗</a>
       </div>
     </section>
     </main>
@@ -344,16 +344,16 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
             <svg width="18" height="18" viewBox="0 0 16 16" fill="#000A68" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
             <span>VIEW ON GITHUB</span>
           </a>
-          <a class="btn-ghost" href="/docs/0.1.0-alpha.4/">DOCS</a>
+          <a class="btn-ghost" href="/docs/0.5.0/">DOCS</a>
         </div>
       </div>
-      <div class="tagline">LOCAL SOURCE INDEX · EXACT PASSAGE RETRIEVAL</div>
-      <div class="version">0.1.0-alpha.4 · PRERELEASE</div>
+      <div class="tagline">AI CODE SEARCH · LOCAL CITATIONS</div>
+      <div class="version">v0.5 now out</div>
       <div class="links">
         <a href="https://github.com/burkan2/hSUM" rel="noopener">GitHub</a>
-        <a href="/docs/0.1.0-alpha.4/">Docs</a>
+        <a href="/docs/0.5.0/">Docs</a>
         <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md">Security</a>
-        <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/assets/brand/README.md">Brand guide</a>
+        <a href="https://github.com/burkan2/hSUM/blob/main/assets/brand/README.md">Brand guide</a>
         <span class="lic">MIT OR Apache-2.0</span>
       </div>
     </footer>
