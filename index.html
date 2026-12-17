@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>hSUM — Local code search with citations for coding agents</title>
-  <meta name="description" content="Search a local repository and reopen the exact passage your coding agent cited, even after edits. Try the hSUM alpha through the CLI or read-only MCP tools.">
+  <title>hSUM · AI code search with citations</title>
+  <meta name="description" content="Search your code locally and reopen the lines your AI cited after edits. Experimental hybrid search was 12.4× faster than QMD across 100 searches.">
   <link rel="canonical" href="https://hsum.burkankale.com/">
   <link rel="icon" href="https://www.burkankale.com/favicon.png" type="image/png">
   <meta name="theme-color" content="#000A68">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="hSUM — Local code search with citations for coding agents">
-  <meta property="og:description" content="Search a local repository and reopen the exact passage your coding agent cited, even after edits. Try the hSUM alpha through the CLI or read-only MCP tools.">
+  <meta property="og:title" content="hSUM · AI code search with citations">
+  <meta property="og:description" content="Search your code locally and reopen the lines your AI cited after edits. Experimental hybrid search was 12.4× faster than QMD across 100 searches.">
   <meta property="og:url" content="https://hsum.burkankale.com/">
   <meta property="og:image" content="https://hsum.burkankale.com/assets/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@ a:hover{color:var(--white)}
 @media (prefers-reduced-motion:reduce){.cur{animation:none !important}}
 
 .bg-art{position:fixed;top:0;left:0;width:100%;height:calc(100vh + 40px);object-fit:cover;object-position:center top;opacity:0.48;will-change:transform;pointer-events:none}
-.veil{position:fixed;inset:0;background:radial-gradient(46% 54% at 50% 50%, rgba(0,10,104,0.86) 0%, rgba(0,10,104,0.52) 52%, rgba(0,10,104,0.12) 100%);pointer-events:none}
+.veil{position:fixed;inset:0;background:radial-gradient(46% 54% at 50% 50%, rgba(0,10,104,0.86) 0%, rgba(0,10,104,0.65) 52%, rgba(0,10,104,0.32) 100%);pointer-events:none}
 .fade{position:fixed;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg, rgba(0,10,104,0) 0%, rgba(0,10,104,0.85) 62%, #000A68 100%);z-index:15;pointer-events:none}
 
 .prog{position:fixed;left:44px;right:44px;bottom:28px;height:1px;background:var(--line);z-index:20;pointer-events:none}
@@ -52,17 +52,45 @@ a:focus-visible{outline:2px solid white;outline-offset:5px}
 .navl{display:flex;align-items:center;gap:15px}
 .navl .brand{color:var(--white);font-weight:500}
 .navl .tick{width:44px;height:1px;background:var(--slate)}
-.navl .tag{color:var(--lav)}
 .navr{display:flex;gap:36px;color:var(--lav)}
 .navr a{color:var(--lav)}
 .navr a:hover{color:var(--white)}
 .navr .n{color:var(--white)}
 
-.hero{min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 20px 12vh}
-.wordmark{margin:0;display:flex;align-items:baseline;font-weight:700;line-height:1}
-.wordmark .h{font-size:min(27vw,clamp(123px,15.6vw,197px));color:var(--lav)}
-.wordmark .cap{font-size:min(33vw,clamp(150px,19vw,240px));color:var(--white);letter-spacing:2px}
-.sub{font-family:var(--mono);font-size:clamp(13px,1.3vw,19px);letter-spacing:6px;color:var(--lav);text-align:center}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-inline:20px}
+.navl .brand{font:700 34px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-1px}
+.navl .tag{font-weight:700;letter-spacing:.04em;background:var(--lav);padding:5px 10px;color:var(--ink)}
+.navl .tag:hover{background:white}
+.hero{text-align:center;min-height:calc(100svh - 94px);padding-block:36px 9vh;gap:clamp(18px,3vh,32px)}
+.hero h1{margin:0;line-height:1}
+.category{display:table;margin:auto;padding:.18em .32em;background:var(--lav);color:var(--ink);font:800 clamp(22px,3.1vw,47px)/1 Arial,sans-serif;letter-spacing:-.04em}
+.speed{display:block;font:700 clamp(40px,11.4vw,170px)/1 Arial,sans-serif;letter-spacing:-.052em;margin:15px .06em 0 0}
+.compared{display:block;font:600 clamp(24px,3.2vw,50px)/1.12 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+.measure{margin:0;font:500 clamp(11px,1vw,14px)/1.55 var(--mono);color:var(--lav-2);text-wrap:balance}
+.graph{width:min(610px,100%);margin:0 auto;font:500 clamp(12px,1.3vw,16px)/1.5 var(--mono);color:var(--lav-2)}
+.graph div{display:grid;grid-template-columns:5.2em 1fr 5em;gap:12px;align-items:center;text-align:left}
+.graph div+div{margin-top:10px}
+.graph div:first-child{color:white;font-weight:700}
+.graph span{text-align:right}
+.graph i{display:block;height:12px;background:rgba(203,209,255,.18)}
+.graph i:after{content:"";display:block;width:var(--amount);height:100%;background:currentColor}
+.graph div+div i:after{background:#99a5ef}
+.graph.wide div{grid-template-columns:7.3em 1fr 4.5em}
+.graph.wide{margin:30px auto}
+.hero .edition{display:grid;justify-items:center;gap:14px}
+.edition p{font:500 13px/1.6 var(--mono);color:var(--lav-2);max-width:46em;text-wrap:balance;margin:0}
+#results h2 b{font-family:Arial,sans-serif;letter-spacing:-.05em;color:var(--lav)}
+#results h2{font-size:clamp(34px,4.6vw,64px);max-width:760px}
+#results hr{margin:60px auto;border:0;border-top:1px solid var(--edge)}
+@media(max-width:720px){
+ header.hero{min-height:calc(100svh - 74px);padding-block:32px 70px;gap:24px}
+ .navl .brand{font-size:29px}
+ .graph div{gap:7px;grid-template-columns:3.5em 1fr 4.5em}
+ .graph.wide div{grid-template-columns:6.8em 1fr 4.1em}
+ .graph i{height:9px}
+ .speed{font-size:12.7vw}
+ .edition p{font-size:12px}
+}
 .cta-wrap{position:relative;margin-top:26px}
 .btn{position:relative;display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14px;letter-spacing:3px;color:var(--ink);background:var(--white);padding:14px 26px 13px;box-shadow:0 14px 40px rgba(3,0,46,0.36)}
 .btn:hover{background:var(--lav-2);color:var(--ink)}
@@ -70,14 +98,9 @@ a:focus-visible{outline:2px solid white;outline-offset:5px}
 .btn-ghost:hover{color:var(--white);border-color:rgba(255,255,255,0.6)}
 .sec{max-width:900px;margin:0 auto;padding-left:44px;padding-right:44px;text-align:center}
 h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 auto 24px;text-wrap:balance}
-.promise{max-width:670px;text-align:center;font-size:clamp(24px,2.6vw,34px);line-height:1.16;margin:8px 0 0;text-wrap:balance}
-.hero .cta-wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:6px}
-.hero .btn-ghost{background:rgba(3,0,46,.42)}
-.hero-result{text-wrap:balance;font:500 13px/1.7 var(--mono);text-align:center;letter-spacing:.5px}
-.hero-result b{color:white}
 .proof,.join{max-width:1060px;padding-block:84px 55px}
 .details{font:400 14px/1.8 var(--mono);color:var(--lav-2);max-width:740px;margin:18px auto;text-wrap:pretty}
-.details a,.join a,.proof a,.hero-result{text-decoration:underline;text-underline-offset:4px}
+.details a,.join a,.proof a{text-decoration:underline;text-underline-offset:4px}
 .figures{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(3,0,46,.76);border-block:1px solid var(--edge);padding:32px 0;margin:36px auto}
 .figures div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;padding:0 8px}
 .figures div+div{border-left:1px solid var(--edge)}
@@ -141,8 +164,6 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
 @media (max-width:720px){
   .nav{padding:20px 16px;font-size:11px}
   .navl .tick{width:24px}
-  .hero{padding-bottom:14vh;gap:18px}
-  .sub{letter-spacing:3px;font-size:12px}
   .sec{padding-left:18px;padding-right:18px}
   .details{font-size:13px;line-height:1.7}
   .seclabel{font-size:11px;letter-spacing:2px;line-height:1.7}
@@ -189,10 +210,10 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
       <div class="navl">
         <span class="brand">hSUM</span>
         <span class="tick"></span>
-        <span class="tag">LOCAL EVIDENCE SYSTEM</span>
+        <a class="tag" href="/docs/0.5.0/">v0.5 preview ↗</a>
       </div>
       <div class="navr">
-        <a href="#replay"><span class="n">01</span> // REPLAY</a>
+        <a href="#results"><span class="n">01</span> // RESULTS</a>
         <a href="#install"><span class="n">02</span> // INSTALL</a>
         <a href="/docs/0.1.0-alpha.4/"><span class="n">03</span> // DOCS</a>
         <a href="#contribute"><span class="n">04</span> // CONTRIBUTE</a>
@@ -200,26 +221,46 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
     </nav>
 
     <header class="hero">
-      <h1 class="wordmark" aria-label="hSUM">
-        <span class="h">h</span><span class="cap">S</span><span class="cap">U</span><span class="cap">M</span>
+      <h1>
+        <span class="category">AI CODE SEARCH</span>
+        <span class="speed">12.4× FASTER</span>
+        <span class="compared">than QMD, another AI search tool</span>
       </h1>
-      <div class="sub">STATEFUL UNDERSTANDING &amp; MEMORY</div>
-      <p class="promise">Reopen the exact code your agent cited, even after the file changes.</p>
-      <div class="cta-wrap" id="ctaHero">
-        <a class="btn-ghost" href="#install">TRY ALPHA.4</a>
-        <a class="btn gh" href="https://github.com/burkan2/hSUM" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="#000A68" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
-          <span>GITHUB</span>
-        </a>
+      <p class="measure">Experimental hybrid search · Median time across 100 searches on hSUM’s code</p>
+      <div class="graph">
+        <div>hSUM<i style="--amount:8.04%"></i><span>0.55 s</span></div>
+        <div>QMD<i style="--amount:100%"></i><span>6.90 s</span></div>
       </div>
-      <a class="hero-result" href="#replay"><b>50/50</b> citations reopened after edits to 22 files ↓</a>
+      <div class="edition">
+        <a class="btn" href="#install">Try hSUM ↓</a>
+        <p>The current release gives your AI local keyword search. Reopen the exact lines it cited, even after edits.</p>
+      </div>
     </header>
 
     <main>
+    <section id="results" class="sec proof">
+      <div class="seclabel">01 // EXPERIMENTAL HYBRID SEARCH</div>
+      <h2><b>2.2×</b> as many successful searches as ripgrep</h2>
+      <p class="details">How often did the first ten results include a relevant match?</p>
+      <div class="graph wide">
+        <div>hSUM hybrid<i style="--amount:73%"></i><span>73/100</span></div>
+        <div>QMD<i style="--amount:57%"></i><span>57/100</span></div>
+        <div>ripgrep<i style="--amount:33%"></i><span>33/100</span></div>
+      </div>
+      <hr>
+      <div class="seclabel">v0.5 PREVIEW · KEYWORD SEARCH · 25 SEARCHES ON THREE FRESH INDEXES</div>
+      <h2>hSUM ranked a relevant file first <b>71% more often</b> than ripgrep</h2>
+      <div class="graph wide">
+        <div>hSUM<i style="--amount:48%"></i><span>48%</span></div>
+        <div>git grep<i style="--amount:32%"></i><span>32%</span></div>
+        <div>ripgrep<i style="--amount:28%"></i><span>28%</span></div>
+      </div>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/efd345b44a650b03191e778c220bee9468b61fea/docs/search-benchmarks.md">See all results and test conditions ↗</a></p>
+    </section>
     <section id="replay" class="sec proof">
-      <div class="seclabel">01 // CITATION REPLAY · ALPHA.4 · MACOS ARM64</div>
-      <h2>What happens when the code moves?</h2>
-      <p class="details">We indexed 46 Rust files from hSUM itself, then saved the first 50 results for <code>pub</code> out of 1,070 indexed passages. We added one line to each matching file, refreshed the index and reopened the citations.</p>
+      <div class="seclabel">v0.5 PREVIEW · CITATION REPLAY · MACOS ARM64</div>
+      <h2>All 50 citations still worked after we edited the code.</h2>
+      <p class="details">We added a line to each file and refreshed the index. Every citation reopened the original code and flagged the edit.</p>
       <dl class="figures">
         <div><dt>files edited</dt><dd>22</dd></div>
         <div><dt>passages preserved</dt><dd>50/50</dd></div>
@@ -232,8 +273,8 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
         <p><code>hsum get '&lt;saved citation&gt;' --verify-source-hash</code></p>
         <p>The original passage opens. The live file hash reports <strong>changed</strong>.</p>
       </div>
-      <p class="details">One query in one repository. This checks citation integrity only. The original local index must retain the revision.</p>
-      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/docs/citation-replay.md">Repeat the check</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
+      <p class="details">You can reopen a citation as long as your local index keeps the original file version.</p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/efd345b44a650b03191e778c220bee9468b61fea/docs/citation-replay.md">Repeat the check</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
     </section>
 
     <section id="install" class="sec termsec">
