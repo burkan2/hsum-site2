@@ -40,7 +40,7 @@ All returned passages are marked `"untrusted_content": true`. Indexed file conte
 
 ## Source
 
-- [v0.5 release limits](https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review) — open dependency advisories. The tag is GPG-signed. Mac binaries lack Developer ID signing and notarization.
+- [v0.5 release limits](https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review) — open dependency advisories. The v0.5.0 signing key has fingerprint `45C8AC496C331A3A2E2A96E8CA600F2613F805B8`. [Key history](https://github.com/burkan2/hSUM/blob/main/docs/release-keys.md). Mac binaries lack Developer ID signing and notarization.
 - [Citation replay](https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md) — 50/50 saved citations returned the original bytes after edits to 22 files in a single macOS arm64 test. This measures citation integrity only.
 - [Optional integration](https://github.com/burkan2/hSUM/blob/main/docs/optional-integration.md) — a contributor guide example and PR draft. Leave activation to each user.
 

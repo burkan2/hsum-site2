@@ -61,7 +61,7 @@ copies of eligible files locally. A cloud client may send returned passages
 to its provider. Only activate repositories you are authorized to share.</p>
 <div class="note warn">
 <p><strong>macOS arm64</strong></p>
-<p>The release tag is GPG-signed. The Mac executable lacks Developer ID signing
+<p>The release tag uses a <a href="https://github.com/burkan2/hSUM/blob/main/docs/release-keys.md">new GPG key</a> with fingerprint <code>45C8AC496C331A3A2E2A96E8CA600F2613F805B8</code>. The Mac executable lacks Developer ID signing
 and notarization. If you accept this limitation, add
 <code>--allow-unnotarized</code> after <code>--confirm</code> below.
 Otherwise the installer can stop at the macOS warning.</p>
