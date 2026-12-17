@@ -4,6 +4,8 @@
 
 hSUM is a Rust CLI and MCP server, currently at 0.1.0-alpha.4. Supported release archives are macOS arm64 and Linux x86_64 on local filesystems. The crate is not published to crates.io; source builds use Rust 1.91.0.
 
+The v0.5.0 candidate keeps keyword search and citation replay. [v0.5 documentation](https://hsum.burkankale.com/docs/0.5.0/) covers this candidate. Use the published release for downloads until v0.5.0 ships.
+
 Every search result carries an `hsum://v1` citation that pins exact bytes at an exact revision (`hsum://v1/<index_id>/<source_id>/<document_id>?rev=<sha256>#bytes=<start>-<end>`). Because the revision is content-addressed, a citation cannot silently drift when a file changes. Retrieval is deterministic: the same query against the same generation returns the same passages in the same order.
 
 Retrieval in alpha.4 is lexical and exact-match only — exact identifiers, conservative quoted phrases, and BM25. There is no vector search, no embedding model, and no semantic matching, which is why first run requires no model download. Agents should search for identifiers and phrases that literally appear in the source rather than conceptual paraphrases.

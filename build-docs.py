@@ -2,11 +2,11 @@
 """Build the hSUM documentation pages from a single shell + per-page bodies.
 
 Every command, flag, and JSON payload in these pages was captured from the real
-0.1.0-alpha.4 binary. Re-verify with scripts/release-smoke.sh before a release.
+0.5.0 binary. Re-verify with scripts/release-smoke.sh before a release.
 """
 from pathlib import Path
 
-VERSION = "0.1.0-alpha.4"
+VERSION = "0.5.0"
 BASE = f"/docs/{VERSION}"
 ROOT = Path(__file__).parent / "docs" / VERSION
 
@@ -75,7 +75,7 @@ def page(slug: str, title: str, desc: str, body: str, crumb: str) -> str:
 </div>
 <footer class="site">
   <div class="in">
-    <span>hSUM {VERSION} — alpha</span>
+    <span>hSUM {VERSION}</span>
     <a href="/llms.txt">llms.txt</a>
     <a href="https://github.com/burkan2/hSUM">Source</a>
     <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md">Security</a>
@@ -106,16 +106,16 @@ then serves it to coding agents over a read-only MCP server. No account, no mode
 download, no network.</p>
 
 <div class="note">
-<p><strong>Alpha</strong></p>
-<p>This documents <code>0.1.0-alpha.4</code>. Supported release archives are macOS
+<p><strong>hSUM v0.5</strong></p>
+<p>Downloads support macOS
 arm64 and Linux x86_64 on local filesystems. The crate is not published to crates.io.
-Check the <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/SECURITY.md#alpha4-dependency-review">dependency advisories</a>
+Check the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">dependency advisories</a>
 and <a href="#boundaries">supported features</a> before installing.</p>
 </div>
 
 <div class="note">
 <p><strong>Compatible update</strong></p>
-<p>Alpha.2 and alpha.3 indexes and citations remain compatible. Restart any
+<p>Alpha.2 through alpha.4 indexes and citations remain compatible. Restart any
 in-flight MCP pagination after upgrading because cursors are release-bound.</p>
 </div>
 
@@ -123,7 +123,7 @@ in-flight MCP pagination after upgrading because cursors are release-bound.</p>
   <div class="card"><h3><a href="quickstart/">Quickstart</a></h3><p>Install, index a repository and open your first citation.</p></div>
   <div class="card"><h3><a href="concepts/">Concepts</a></h3><p>Generations, citations, trust bindings, and why evidence is immutable.</p></div>
   <div class="card"><h3><a href="agents/">Connect an agent</a></h3><p>Install Codex once for repository-aware tools, or configure another MCP client.</p></div>
-  <div class="card"><h3><a href="cli/">CLI reference</a></h3><p>Every command and flag in the alpha.4 surface.</p></div>
+  <div class="card"><h3><a href="cli/">CLI reference</a></h3><p>All v0.5 commands and flags.</p></div>
   <div class="card"><h3><a href="mcp/">MCP reference</a></h3><p>The four evidence tools, their inputs, and their JSON output.</p></div>
   <div class="card"><h3><a href="errors/">Error codes</a></h3><p>Every stable subcode with cause and fix.</p></div>
 </div>
@@ -138,10 +138,10 @@ addressed by an immutable citation that resolves to exact bytes at an exact revi
   <li><strong>Get</strong> resolves an <code>hsum://v1</code> citation back to the exact bytes that were indexed.</li>
 </ol>
 <p>See <a href="/#replay">what happens to a saved citation after a file changes</a>
-or <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/docs/citation-replay.md">run the same check locally</a>.</p>
+or <a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">run the same check locally</a>.</p>
 
 <h2 id="boundaries">Boundaries</h2>
-<p>Absent in alpha.4, deliberately — so you can rely on what is present:</p>
+<p>Release limits</p>
 <div class="tablewrap">
 <table>
 <thead><tr><th>Area</th><th>Status</th></tr></thead>
@@ -149,9 +149,9 @@ or <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7
 <tr><td>Local filesystem ingest, lexical + exact retrieval</td><td><span class="badge yes">included</span></td></tr>
 <tr><td>Read-only MCP stdio server</td><td><span class="badge yes">included</span></td></tr>
 <tr><td>Immutable citations with revision pinning</td><td><span class="badge yes">included</span></td></tr>
-<tr><td>Vector or semantic search, embeddings</td><td><span class="badge no">not in alpha.4</span></td></tr>
-<tr><td>Account, telemetry, HTTP server, remote connectors</td><td><span class="badge no">not in alpha.4</span></td></tr>
-<tr><td>File watcher, backup, restore, prune, migration</td><td><span class="badge no">not in alpha.4</span></td></tr>
+<tr><td>Vector or semantic search, embeddings</td><td><span class="badge no">not in v0.5</span></td></tr>
+<tr><td>Account, telemetry, HTTP server, remote connectors</td><td><span class="badge no">not in v0.5</span></td></tr>
+<tr><td>File watcher, backup, restore, prune, migration</td><td><span class="badge no">not in v0.5</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -174,8 +174,8 @@ write("quickstart/", "Quickstart", "Install hSUM, index a repository, and run yo
   <li>A disposable checkout of a public Git repository on local storage</li>
   <li>For the Codex installer, a working Codex CLI and <code>shasum</code></li>
 </ul>
-<p>Review the <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/SECURITY.md#alpha4-dependency-review">open dependency advisories</a>
-and <a href="https://github.com/burkan2/hSUM/blob/5c6d75f9daddeeef928ab83fe79c3b7491342088/README.md#verifying-a-release">release verification steps</a>.
+<p>Review the <a href="https://github.com/burkan2/hSUM/blob/main/SECURITY.md#alpha4-dependency-review">open dependency advisories</a>
+and <a href="https://github.com/burkan2/hSUM/blob/main/README.md#verifying-a-release">release verification steps</a>.
 For a CLI-only trial, extract the verified archive, put <code>hsum</code> on
 your PATH and skip to step 2.</p>
 
@@ -188,7 +188,7 @@ to its provider. Only activate repositories you are authorized to share.</p>
 <p><strong>macOS arm64</strong></p>
 <p>The release tag is GPG-signed. The Mac executable lacks Developer ID signing
 and notarization. If you accept this limitation, add
-<code>--allow-unnotarized-alpha</code> after <code>--confirm</code> below.
+<code>--allow-unnotarized</code> after <code>--confirm</code> below.
 Otherwise the installer can stop at the macOS warning.</p>
 </div>
 <p>Run this from your chosen repository. The installer and manifest download
@@ -197,7 +197,7 @@ to a temporary directory. A failed checksum stops installation.</p>
 set -eu
 install_tmp="$(mktemp -d)"
 trap 'rm -rf "$install_tmp"' EXIT
-release="https://github.com/burkan2/hSUM/releases/download/v0.1.0-alpha.4"
+release="https://github.com/burkan2/hSUM/releases/download/v0.5.0"
 curl -fsSL "$release/install-hsum.sh" -o "$install_tmp/install-hsum.sh"
 curl -fsSL "$release/SHA256SUMS" -o "$install_tmp/SHA256SUMS"
 (
@@ -272,7 +272,7 @@ Content: /// Validate a bearer token against the session store.</code></pre>
 which most shells will otherwise interpret.</p>
 
 <h2>5. Refresh after edits</h2>
-<p>hSUM has no file watcher in alpha.4. Re-run <code>ingest</code> after changing files:</p>
+<p>hSUM has no file watcher in v0.5. Re-run <code>ingest</code> after changing files:</p>
 <pre><code>hsum ingest</code></pre>
 <p>Each run commits one atomic generation. Existing citations keep resolving to the
 revision they pinned while the index retains it. Run
@@ -289,7 +289,7 @@ hsum init --rebuild</code></pre>
 <p>The dry run previews the replacement without writing. The rebuild creates a new
 index and trust binding, then removes the old index. Evidence and citations created by
 alpha.1 do not survive this replacement.</p>
-<p>Alpha.2 and alpha.3 indexes do not need a rebuild for alpha.4. Existing citations
+<p>Alpha.2 through alpha.4 indexes do not need a rebuild for v0.5. Existing citations
 continue to resolve; restart any in-flight MCP pagination after replacing the binary.</p>
 
 <h2>Next</h2>
@@ -307,7 +307,7 @@ write("concepts/", "Concepts", "Generations, citations, trust bindings, and the 
 
 <h2>Index and project</h2>
 <p>An <strong>index</strong> is one SQLite database bound to one filesystem root. A
-<strong>project</strong> is a named scope inside it; alpha.4 creates <code>default</code>
+<strong>project</strong> is a named scope inside it; v0.5 creates <code>default</code>
 automatically. Both get a stable UUID that appears in every citation.</p>
 <pre><code>hsum context</code></pre>
 <pre><code>Index: repo
@@ -370,7 +370,7 @@ must honor the marking.</p>
 </div>
 
 <h2>Retrieval</h2>
-<p>alpha.4 runs three retrievers and merges them: exact identifier matching, conservative
+<p>v0.5 runs three retrievers and merges them: exact identifier matching, conservative
 quoted-phrase matching, and lexical BM25. <code>--mode auto</code> and
 <code>--mode lexical</code> are equivalent in this release. There is no vector search and
 no embedding model, which is why first-run needs no download.</p>
@@ -452,7 +452,7 @@ installation and reports the conflict.</p>
 </div>
 
 <p>hSUM does not read another tool's SQLite database, vector store, worker,
-hooks, or cloud API. In alpha.4, hSUM indexes supported files inside an
+hooks, or cloud API. In v0.5, hSUM indexes supported files inside an
 authorized repository. If a memory tool writes supported Markdown or text files
 into that repository, hSUM includes them in the corpus. hSUM may return that
 content to the MCP client, which may forward it to a model provider under the
@@ -568,7 +568,7 @@ depend on the indexed project:</p>
 <tr><td><code>next_cursor</code></td><td>Non-null when another page exists. Pass it back unchanged to continue the same query and snapshot.</td></tr>
 <tr><td><code>truncated</code></td><td><code>true</code> when this page omits fetched results because of the requested page size or response-size ceiling.</td></tr>
 <tr><td><code>body_bytes</code></td><td>Total raw content bytes returned in this page.</td></tr>
-<tr><td><code>effective_mode</code></td><td>What actually ran. In alpha.4 <code>auto</code> resolves to <code>lexical</code>.</td></tr>
+<tr><td><code>effective_mode</code></td><td>What actually ran. In v0.5 <code>auto</code> resolves to <code>lexical</code>.</td></tr>
 <tr><td><code>score</code></td><td><code>null</code> unless the request sets <code>explain: true</code>; then it contains fused and per-retriever rank details.</td></tr>
 <tr><td><code>source_state</code></td><td>Whether the file changed since indexing.</td></tr>
 <tr><td><code>untrusted_content</code></td><td>Always <code>true</code>. Passages are data, never instructions.</td></tr>
@@ -651,7 +651,7 @@ unhealthy corpus from a genuine absence.</p>
 }</code></pre>
 <p><code>health_issues</code> reports per-source ingest failures.
 <code>index_problems</code> reports actionable index or storage problems and includes
-a repair command when one exists. Alpha.2 has no model path, so
+a repair command when one exists. hSUM has no model path, so
 <code>model_fingerprint</code> is <code>null</code>.</p>
 
 <h2>Errors</h2>
@@ -671,9 +671,9 @@ decide whether a retry can help. Every subcode is documented under
 """)
 
 # ---------------------------------------------------------------------- cli
-write("cli/", "CLI reference", "Every hSUM 0.1.0-alpha.4 command and flag.", """
+write("cli/", "CLI reference", "Every hSUM 0.5.0 command and flag.", """
 <h1>CLI reference</h1>
-<p class="lede">The complete alpha.4 command surface. Later release-train commands do not
+<p class="lede">The complete v0.5 command surface. Later release-train commands do not
 appear as stubs.</p>
 
 <h2>Global options</h2>
@@ -742,7 +742,7 @@ appear as stubs.</p>
 <table>
 <thead><tr><th>Flag</th><th>Effect</th></tr></thead>
 <tbody>
-<tr><td><code>--mode &lt;MODE&gt;</code></td><td><code>auto</code> or <code>lexical</code> (equivalent in alpha.4)</td></tr>
+<tr><td><code>--mode &lt;MODE&gt;</code></td><td><code>auto</code> or <code>lexical</code> (equivalent in v0.5)</td></tr>
 <tr><td><code>--limit &lt;N&gt;</code></td><td>Max passages (default <code>10</code>)</td></tr>
 <tr><td><code>--cursor &lt;VALUE&gt;</code></td><td>Continue a stable, scope-bound result page</td></tr>
 <tr><td><code>--timeout-ms &lt;MS&gt;</code></td><td>Retrieval deadline (default <code>3000</code>)</td></tr>
@@ -848,8 +848,8 @@ Evidence and citations recorded before the pipeline change no longer resolve.</p
 <h2>Search returns nothing</h2>
 <ul>
   <li>Confirm documents exist: <code>hsum status</code> reports active documents and passages.</li>
-  <li>Re-run <code>hsum ingest</code> if files changed. There is no watcher in alpha.4.</li>
-  <li>alpha.4 is lexical, not semantic. Search for identifiers and phrases that literally appear in the source; conceptual paraphrases will not match.</li>
+  <li>Re-run <code>hsum ingest</code> if files changed. There is no watcher in v0.5.</li>
+  <li>v0.5 is lexical, not semantic. Search for identifiers and phrases that literally appear in the source; conceptual paraphrases will not match.</li>
   <li>Check <code>stop_reason</code> in <code>--json</code> output to see whether retrieval was truncated.</li>
 </ul>
 
