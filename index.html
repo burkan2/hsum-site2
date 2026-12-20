@@ -258,23 +258,25 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
       <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/search-benchmarks.md">See all results and test conditions ↗</a></p>
     </section>
     <section id="replay" class="sec proof">
-      <div class="seclabel">CITATION REPLAY · MACOS ARM64</div>
-      <h2>All 50 citations still worked after we edited the code.</h2>
-      <p class="details">We added a line to each file and refreshed the index. Every citation reopened the original code and flagged the edit.</p>
+      <div class="seclabel">CITATION REPLAY · v0.5 · MACOS ARM64</div>
+      <h2>We edited 5,000 files. Every citation reopened the original code.</h2>
+      <p class="details">We tested 20 synthetic projects and left 1,000 files untouched as controls. Even where we replaced a declaration with a comment, hSUM returned the original code byte for byte after reindexing.</p>
       <dl class="figures">
-        <div><dt>files edited</dt><dd>22</dd></div>
-        <div><dt>passages preserved</dt><dd>50/50</dd></div>
-        <div><dt>source changes flagged</dt><dd>50/50</dd></div>
+        <div><dt>edits flagged</dt><dd>5,000</dd></div>
+        <div><dt>missed edits</dt><dd>0</dd></div>
+        <div><dt>false alarms</dt><dd>0</dd></div>
       </dl>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/optional-integration.md#reopen-the-exact-code-your-ai-cited-even-after-a-rewrite">See the results by edit type ↗</a></p>
       <div class="example">
-        <strong>src/mcp.rs · one saved result</strong>
+        <strong>Separate test on hSUM’s own code · src/mcp.rs</strong>
+        <p>We added a line to each of 22 files. All 50 saved citations reopened the original code and flagged the change.</p>
         <p><code>1592 &nbsp; pub struct EvidencePassageOutput {</code></p>
         <p class="after"><strong>After the edit</strong> · the declaration moves to line 1593.</p>
         <p><code>hsum get '&lt;saved citation&gt;' --verify-source-hash</code></p>
         <p>The original passage opens. The live file hash reports <strong>changed</strong>.</p>
       </div>
       <p class="details">You can reopen a citation as long as your local index keeps the original file version.</p>
-      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">Repeat the check</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
+      <p class="details"><a href="https://github.com/burkan2/hSUM/blob/main/docs/citation-replay.md">Repeat the 50-citation test</a> · <a href="https://github.com/burkan2/hSUM/blob/a0b9da0d45298b1fcb620210fb8e821da6853a9d/src/mcp.rs#L1592">See the original line</a></p>
     </section>
 
     <section id="install" class="sec termsec">
