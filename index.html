@@ -79,6 +79,15 @@ a:focus-visible{outline:2px solid white;outline-offset:5px}
 .graph.wide{margin:30px auto}
 .hero .edition{display:grid;justify-items:center;gap:14px}
 .edition p{font:500 13px/1.6 var(--mono);color:var(--lav-2);max-width:46em;text-wrap:balance;margin:0}
+.sec.contributions{max-width:1060px;padding-block:48px 12px}
+.contributions h2{max-width:840px;font-size:clamp(36px,5vw,68px)}
+.contributions h2 b{font-family:Arial,sans-serif;letter-spacing:-.05em;color:var(--lav)}
+.contributions .details{text-wrap:balance}
+.contributions .details a{color:white;font-weight:700}
+.contributions .details a:hover{color:var(--lav)}
+.contributions .more{margin-top:32px;padding-top:18px;border-top:1px solid var(--edge);font-size:12px}
+.contributions .more a{color:var(--lav);font-weight:500;white-space:nowrap}
+.contributions .more a:hover{color:white}
 #results h2 b{font-family:Arial,sans-serif;letter-spacing:-.05em;color:var(--lav)}
 #results h2{font-size:clamp(34px,4.6vw,64px);max-width:760px}
 #results hr{margin:60px auto;border:0;border-top:1px solid var(--edge)}
@@ -90,6 +99,7 @@ a:focus-visible{outline:2px solid white;outline-offset:5px}
  .graph i{height:9px}
  .speed{font-size:12.7vw}
  .edition p{font-size:12px}
+ .contributions .more span{display:block;margin-bottom:6px}
 }
 .cta-wrap{position:relative;margin-top:26px}
 .btn{position:relative;display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14px;letter-spacing:3px;color:var(--ink);background:var(--white);padding:14px 26px 13px;box-shadow:0 14px 40px rgba(3,0,46,0.36)}
@@ -238,6 +248,18 @@ h2{font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;margin:0 au
     </header>
 
     <main>
+    <section id="contributions" class="sec contributions">
+      <div class="seclabel">OPEN SOURCE // 21 DEC 2026</div>
+      <h2><b>OpenClaw</b> merged two of our fixes into MCPorter</h2>
+      <p class="details">Testing hSUM exposed two bugs in MCPorter. Our fixes keep logs out of JSON results and stop false warnings about Rust types.</p>
+      <p class="details">Peter Steinberger credited @burkan2 in <a href="https://github.com/openclaw/mcporter/pull/569">MCPorter #569 ↗</a></p>
+      <p class="details more">
+        <span>Other merged contributions</span>
+        <a href="https://github.com/zonlabs/mcp-ts/pull/210">mcp-ts #210 ↗</a> ·
+        <a href="https://github.com/holon-run/uxc/pull/514">UXC #514 ↗</a>
+      </p>
+    </section>
+
     <section id="results" class="sec proof">
       <div class="seclabel">01 // EXPERIMENTAL HYBRID SEARCH</div>
       <h2><b>2.2×</b> as many successful searches as ripgrep</h2>
