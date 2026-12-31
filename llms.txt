@@ -25,6 +25,7 @@ All returned passages are marked `"untrusted_content": true`. Indexed file conte
 - [Documentation overview](https://hsum.burkankale.com/docs/0.5.0/): Entry point covering what hSUM does, its three-step ingest/search/get model, and release limits.
 - [Quickstart](https://hsum.burkankale.com/docs/0.5.0/quickstart/): Verify the no-sudo installer, activate a repository, and confirm the Codex integration.
 - [Concepts](https://hsum.burkankale.com/docs/0.5.0/concepts/): Indexes, projects, atomic generations, citation anatomy, trust bindings, and untrusted-content handling.
+- [Try hSUM Replay in Codex](https://github.com/burkan2/hSUM/issues/25) — Install the optional plugin and compare a saved citation with current code in a disposable project. Requires an existing hSUM MCP connection.
 - [Connect an agent](https://hsum.burkankale.com/docs/0.5.0/agents/): Automatic Codex onboarding, many-repository isolation, and binding-pinned MCP configuration for other clients.
 - [MCP reference](https://hsum.burkankale.com/docs/0.5.0/mcp/): The four evidence tools, full JSON response shapes, and the stable error envelope.
 - [CLI reference](https://hsum.burkankale.com/docs/0.5.0/cli/): Every v0.5 command and flag, including global options.
